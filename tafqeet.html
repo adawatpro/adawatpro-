@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفقيط الأرقام | تحويل الأرقام إلى كلمات عربية للشيكات والفواتير | أدوات برو</title>
+    <meta name="description" content="أداة تفقيط الأرقام العربية مجاناً: حول أي مبلغ مالي أو رقم حسابي إلى حروف وكلمات عربية فصحى بدقة عالية للشيكات والعقود.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="container">
+        <div class="ad-slot">مساحة إعلانية علوية</div>
+
+        <section class="tool-box">
+            <h1>أداة تفقيط الأرقام (تحويل الأرقام إلى حروف عربية)</h1>
+            <p class="subtitle">اكتب المبلغ بالأرقام واختر العملة للحصول على الصيغة الكتابية المعتمدة للفواتير والعقود.</p>
+
+            <div class="row-2">
+                <div class="field-group">
+                    <label>المبلغ بالأرقام:</label>
+                    <input type="number" id="numInput" class="text-field" placeholder="مثال: 15450">
+                </div>
+                <div class="field-group">
+                    <label>العملة (اختياري):</label>
+                    <select id="currencySelect" class="text-field">
+                        <option value="">بدون عملة (رقم مجرد)</option>
+                        <option value="ليرة سورية">ليرة سورية</option>
+                        <option value="دولار أمريكي">دولار أمريكي</option>
+                        <option value="ريال سعودي">ريال سعودي</option>
+                        <option value="درهم إماراتي">درهم إماراتي</option>
+                        <option value="دينار أردني">دينار أردني</option>
+                        <option value="يورو">يورو</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="convertBtn" class="btn primary-btn">تحويل الرقم إلى كلمات</button>
+
+            <div id="tafqeetResult" class="result-box" style="display: none;">
+                <p id="tafqeetText" style="margin-bottom: 10px;"></p>
+                <button id="copyTafqeetBtn" class="btn success-btn" style="margin-top: 0;">نسخ النص</button>
+            </div>
+        </section>
+
+        <div class="ad-slot">مساحة إعلانية سفلية</div>
+
+        <article class="seo-article">
+            <h2>ما هو تفقيط الأرقام ولماذا يُستخدم في المعاملات المالية؟</h2>
+            <p>التفقيط هو عملية تحويل الأرقام الحسابية إلى كلمات مكتوبة باللغة العربية الفصحى، ويُعد شرطاً أساسياً في كتابة الشيكات البنكية، العقود التجارية، وسندات القبض والصرف لمنع أي تلاعب أو التباس في قراءة الأصفار.</p>
+        </article>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="app.js"></script>
+    <script>
+        document.getElementById('convertBtn').addEventListener('click', () => {
+            const val = parseInt(document.getElementById('numInput').value, 10);
+            if (isNaN(val)) return alert('يرجى إدخال رقم صحيح');
+            const currency = document.getElementById('currencySelect').value;
+            const words = numberToArabicWords(val);
+            const finalStr = currency ? `فقط ${words} ${currency} لا غير.` : `فقط ${words} لا غير.`;
+            document.getElementById('tafqeetText').textContent = finalStr;
+            document.getElementById('tafqeetResult').style.display = 'block';
+        });
+
+        document.getElementById('copyTafqeetBtn').addEventListener('click', () => {
+            navigator.clipboard.writeText(document.getElementById('tafqeetText').textContent);
+            alert('تم نسخ النص بنجاح!');
+        });
+    </script>
+</body>
+</html>

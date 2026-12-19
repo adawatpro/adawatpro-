@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أداة ضغط وتصغير حجم الصور مجاناً وبجودة عالية | أدوات برو</title>
+    <meta name="description" content="قم بضغط وتقليل حجم الصور JPG و PNG و WebP أونلاين مجاناً دون فقدان الجودة وبدون رفع الصور إلى السيرفر لحماية خصوصيتك.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="container">
+        <div class="ad-slot">مساحة إعلانية علوية</div>
+
+        <section class="tool-box">
+            <h1>أداة ضغط وتصغير حجم الصور (بخصوصية تامة)</h1>
+            <p class="subtitle">اختر صورتك وتحكم بنسبة الجودة لتقليل حجمها فوراً داخل متصفحك.</p>
+
+            <div class="upload-zone">
+                <div class="file-wrapper btn primary-btn">
+                    <span>اختر صورة من جهازك</span>
+                    <input type="file" id="imageInput" accept="image/*">
+                </div>
+                <p id="fileNameDisplay" style="margin-top: 12px; font-size: 0.9rem; color: var(--muted);">يدعم جميع صيغ الصور (JPG, PNG, WebP)</p>
+            </div>
+
+            <div id="compressControls" style="display: none; margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px;">
+                <div class="field-group">
+                    <label>درجة جودة الصورة: <strong id="qualityValue" style="color: var(--primary);">80%</strong></label>
+                    <input type="range" id="qualityRange" min="10" max="100" value="80" style="width: 100%;">
+                </div>
+                <div class="result-box" id="imageStats"></div>
+                <a id="downloadLink" class="btn success-btn" download="compressed-adawatpro.jpg">تحميل الصورة المضغوطة الآن</a>
+            </div>
+        </section>
+
+        <div class="ad-slot">مساحة إعلانية سفلية</div>
+
+        <article class="seo-article">
+            <h2>كيفية ضغط الصور وتقليل حجمها دون فقدان الجودة</h2>
+            <p>تعد الصور كبيرة الحجم السبب الرئيسي لبطء تحميل المواقع الإلكترونية وصعوبة إرسال الملفات عبر البريد الإلكتروني أو تطبيقات المراسلة. توفر لك هذه الأداة حلاً فورياً لتقليل مساحة الصور بالكيلوبايت والميجابايت مع الحفاظ على وضوح التفاصيل.</p>
+            <h3>مميزات أداة ضغط الصور في أدوات برو:</h3>
+            <ul>
+                <li><strong>حماية كاملة للخصوصية:</strong> لا يتم إرسال صورك الشخصية أو مستنداتك إلى أي خادم خارجي؛ المعالجة تتم داخل ذاكرة هاتفك أو حاسوبك فقط.</li>
+                <li><strong>تحكم مرن بالجودة:</strong> يمكنك سحب شريط الجودة لموازنة الحجم والدقة بما يناسب احتياجك.</li>
+            </ul>
+        </article>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="app.js"></script>
+    <script>
+        const imageInput = document.getElementById('imageInput');
+        const compressControls = document.getElementById('compressControls');
+        const qualityRange = document.getElementById('qualityRange');
+        const qualityValue = document.getElementById('qualityValue');
+        const imageStats = document.getElementById('imageStats');
+        const downloadLink = document.getElementById('downloadLink');
+        const fileNameDisplay = document.getElementById('fileNameDisplay');
+        let originalImage = null, originalFileSize = 0;
+
+        imageInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) return alert('يرجى اختيار ملف صورة صحيح');
+            fileNameDisplay.textContent = 'تم اختيار: ' + file.name;
+            originalFileSize = file.size;
+
+            const objectUrl = URL.createObjectURL(file);
+            originalImage = new Image();
+            originalImage.onload = function() {
+                compressControls.style.display = 'block';
+                compressImage();
+                URL.revokeObjectURL(objectUrl);
+            };
+            originalImage.src = objectUrl;
+        });
+
+        qualityRange.addEventListener('input', function() {
+            qualityValue.textContent = qualityRange.value + '%';
+            if (originalImage) compressImage();
+        });
+
+        function compressImage() {
+            const canvas = document.createElement('canvas');
+            canvas.width = originalImage.width;
+            canvas.height = originalImage.height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(originalImage, 0, 0);
+
+            const quality = parseInt(qualityRange.value, 10) / 100;
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+            const compressedSize = Math.round((compressedDataUrl.length - 'data:image/jpeg;base64,'.length) * 3 / 4);
+            const savedPercent = Math.max(0, Math.round(((originalFileSize - compressedSize) / originalFileSize) * 100));
+
+            imageStats.innerHTML = `الحجم الأصلي: ${(originalFileSize / 1024).toFixed(1)} KB<br>الحجم بعد الضغط: ${(compressedSize / 1024).toFixed(1)} KB (تم توفير ${savedPercent}%)`;
+            downloadLink.href = compressedDataUrl;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صانع رمز QR Code مجاني وصانع رابط واتساب مباشر | أدوات برو</title>
+    <meta name="description" content="أنشئ رمز استجابة سريعة QR Code حقيقي وقابل للمسح بالكاميرا مجاناً، واصنع رابط واتساب مباشر برقمك مع رسالة ترحيبية جاهزة.">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cloudflare.com"></script>
+</head>
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="container">
+        <div class="ad-slot">مساحة إعلانية علوية</div>
+
+        <section class="tool-box">
+            <h1>1. صانع رمز QR Code الاحترافي (قابل للمسح بالكاميرا)</h1>
+            <p class="subtitle">أدخل رابط موقعك، حسابك الاجتماعي، أو أي نص لتحويله إلى رمز QR عالي الدقة.</p>
+
+            <div class="field-group">
+                <label>الرابط أو النص:</label>
+                <input type="text" id="qrInput" class="text-field" placeholder="مثال: https://adawatpro.com">
+            </div>
+            <button id="makeQrBtn" class="btn primary-btn">إنشاء رمز QR الآن</button>
+
+            <div id="qrBox" style="display: none; text-align: center; margin-top: 20px; padding: 20px; background: #f8fafc; border-radius: 12px;">
+                <div id="qrcode" style="display: inline-block; padding: 12px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);"></div>
+                <br>
+                <button id="downloadQrBtn" class="btn success-btn">تحميل الرمز كصورة (PNG)</button>
+            </div>
+        </section>
+
+        <section class="tool-box">
+            <h2>2. صانع رابط واتساب مباشر (بدون حفظ الرقم)</h2>
+            <p class="subtitle">مفيد جداً لأصحاب المتاجر والمسوقين لوضع رابط تواصل مباشر في البايو أو الإعلانات.</p>
+
+            <div class="field-group">
+                <label>رقم الهاتف مع رمز الدولة (بدون أصفار أو علامة + في البداية):</label>
+                <input type="number" id="waPhone" class="text-field" placeholder="مثال: 963912345678 أو 966501234567">
+            </div>
+            <div class="field-group">
+                <label>الرسالة الترحيبية الجاهزة (اختياري):</label>
+                <input type="text" id="waMsg" class="text-field" placeholder="مثال: السلام عليكم، أود الاستفسار عن خدماتكم">
+            </div>
+            <button id="makeWaBtn" class="btn primary-btn">توليد رابط الواتساب</button>
+
+            <div id="waResult" class="result-box" style="display: none;">
+                <p style="font-size: 0.9rem; margin-bottom: 8px;">الرابط المباشر الخاص بك:</p>
+                <input type="text" id="waLinkOutput" class="text-field" readonly style="direction: ltr; text-align: left; margin-bottom: 10px;">
+                <button id="copyWaBtn" class="btn success-btn" style="margin-top: 0;">نسخ الرابط</button>
+                <a id="testWaBtn" href="#" target="_blank" class="btn secondary-btn" style="margin-top: 0;">تجربة الرابط</a>
+            </div>
+        </section>
+
+        <div class="ad-slot">مساحة إعلانية سفلية</div>
+
+        <article class="seo-article">
+            <h2>أهمية رموز QR وروابط الواتساب المباشرة للأعمال</h2>
+            <p>تساعد رموز الاستجابة السريعة (QR Code) العملاء على الوصول إلى موقعك الإلكتروني أو قائمة طعام مطعمك أو حساباتك الاجتماعية بمجرد توجيه كاميرا الهاتف، دون عناء الكتابة اليدوية.</p>
+        </article>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="app.js"></script>
+    <script>
+        document.getElementById('makeQrBtn').addEventListener('click', () => {
+            const val = document.getElementById('qrInput').value.trim();
+            if (!val) return alert('يرجى إدخال رابط أو نص أولاً');
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = '';
+            new QRCode(qrContainer, { text: val, width: 200, height: 200, colorDark: "#0f172a", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
+            document.getElementById('qrBox').style.display = 'block';
+        });
+
+        document.getElementById('downloadQrBtn').addEventListener('click', () => {
+            const img = document.querySelector('#qrcode img');
+            if (img && img.src) {
+                const a = document.createElement('a');
+                a.href = img.src;
+                a.download = 'qrcode-adawatpro.png';
+                a.click();
+            }
+        });
+
+        document.getElementById('makeWaBtn').addEventListener('click', () => {
+            const phone = document.getElementById('waPhone').value.trim().replace(/\D/g, '');
+            const msg = document.getElementById('waMsg').value.trim();
+            if (!phone || phone.length < 8) return alert('يرجى إدخال رقم هاتف صحيح مع رمز الدولة');
+            const url = 'https://wa.me' + phone + (msg ? '?text=' + encodeURIComponent(msg) : '');
+            document.getElementById('waLinkOutput').value = url;
+            document.getElementById('testWaBtn').href = url;
+            document.getElementById('waResult').style.display = 'block';
+        });
+
+        document.getElementById('copyWaBtn').addEventListener('click', () => {
+            const input = document.getElementById('waLinkOutput');
+            input.select();
+            navigator.clipboard.writeText(input.value);
+            alert('تم نسخ رابط الواتساب بنجاح!');
+        });
+    </script>
+</body>
+</html>

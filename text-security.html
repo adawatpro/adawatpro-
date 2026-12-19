@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولد كلمات المرور القوية وعدّاد الكلمات وتنسيق النصوص | أدوات برو</title>
+    <meta name="description" content="أنشئ كلمات مرور قوية وعشوائية يصعب اختراقها مجاناً، واحسب عدد الكلمات والأحرف ووقت القراءة لنصوصك ومقالاتك بدقة.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="container">
+        <div class="ad-slot">مساحة إعلانية علوية</div>
+
+        <section class="tool-box">
+            <h1>1. مولّد كلمات المرور القوية والآمنة</h1>
+            <p class="subtitle">قم بتوليد كلمات مرور معقدة وعشوائية لحماية حساباتك البنكية والاجتماعية.</p>
+
+            <div class="row-2">
+                <div class="field-group">
+                    <label>طول كلمة المرور: <strong id="passLenVal" style="color: var(--primary);">16</strong> حرف</label>
+                    <input type="range" id="passLength" min="8" max="32" value="16" style="width: 100%; margin-top: 10px;">
+                </div>
+                <div class="field-group" style="display: flex; flex-direction: column; justify-content: center; gap: 6px;">
+                    <label><input type="checkbox" id="incUpper" checked> تضمين أحرف كبيرة (A-Z)</label>
+                    <label><input type="checkbox" id="incNumbers" checked> تضمين أرقام (0-9)</label>
+                    <label><input type="checkbox" id="incSymbols" checked> تضمين رموز خاصة (!@#$)</label>
+                </div>
+            </div>
+
+            <button id="genPassBtn" class="btn primary-btn">توليد كلمة مرور جديدة</button>
+
+            <div id="passResult" class="result-box" style="display: none;">
+                <input type="text" id="passOutput" class="text-field" readonly style="direction: ltr; text-align: center; font-size: 1.2rem; font-weight: bold; letter-spacing: 1px; margin-bottom: 10px;">
+                <button id="copyPassBtn" class="btn success-btn" style="margin-top: 0;">نسخ كلمة المرور</button>
+            </div>
+        </section>
+
+        <section class="tool-box">
+            <h2>2. عدّاد الكلمات والأحرف الذكي</h2>
+            <p class="subtitle">اكتب أو الصق النص لمعرفة عدد الكلمات، الأحرف، ووقت القراءة المتوقع.</p>
+
+            <textarea id="textInput" rows="6" placeholder="اكتب أو الصق النص هنا..."></textarea>
+
+            <div class="tools-grid" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0;">
+                <div class="grid-card" style="padding: 14px; text-align: center;">
+                    <strong id="wCount" style="font-size: 1.5rem; color: var(--primary);">0</strong>
+                    <span style="font-size: 0.85rem; color: var(--muted);">كلمة</span>
+                </div>
+                <div class="grid-card" style="padding: 14px; text-align: center;">
+                    <strong id="cCount" style="font-size: 1.5rem; color: var(--primary);">0</strong>
+                    <span style="font-size: 0.85rem; color: var(--muted);">حرف (مع المسافات)</span>
+                </div>
+                <div class="grid-card" style="padding: 14px; text-align: center;">
+                    <strong id="cNoSpace" style="font-size: 1.5rem; color: var(--primary);">0</strong>
+                    <span style="font-size: 0.85rem; color: var(--muted);">حرف (بدون مسافات)</span>
+                </div>
+                <div class="grid-card" style="padding: 14px; text-align: center;">
+                    <strong id="rTime" style="font-size: 1.5rem; color: var(--primary);">0</strong>
+                    <span style="font-size: 0.85rem; color: var(--muted);">دقيقة للقراءة</span>
+                </div>
+            </div>
+            <button id="clearTextBtn" class="btn secondary-btn">مسح النص</button>
+        </section>
+
+        <div class="ad-slot">مساحة إعلانية سفلية</div>
+
+        <article class="seo-article">
+            <h2>نصائح ذهبية لإنشاء كلمة مرور قوية يصعب اختراقها</h2>
+            <p>تعتمد هجمات التخمين الآلي على تجربة ملايين الكلمات الشائعة في الثانية الواحدة. لحماية حساباتك الرقمية ومحافظك المالية، ينصح خبراء الأمن السيبراني باتباع القواعد التالية:</p>
+            <ul>
+                <li><strong>الطول هو الأساس:</strong> اختر كلمة مرور لا تقل عن 12 إلى 16 خانة.</li>
+                <li><strong>التنويع العشوائي:</strong> ادمج بين الأحرف الكبيرة والصغيرة والأرقام والرموز الخاصة، وتجنب استخدام تاريخ ميلادك أو رقم هاتفك.</li>
+                <li><strong>عدم التكرار:</strong> استخدم كلمة مرور مختلفة لكل حساب مهم، وفعّل المصادقة الثنائية (2FA) دائماً.</li>
+            </ul>
+        </article>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="app.js"></script>
+    <script>
+        const passLength = document.getElementById('passLength');
+        const passLenVal = document.getElementById('passLenVal');
+        passLength.addEventListener('input', () => passLenVal.textContent = passLength.value);
+
+        document.getElementById('genPassBtn').addEventListener('click', () => {
+            const len = parseInt(passLength.value, 10);
+            let chars = 'abcdefghijklmnopqrstuvwxyz';
+            if (document.getElementById('incUpper').checked) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (document.getElementById('incNumbers').checked) chars += '0123456789';
+            if (document.getElementById('incSymbols').checked) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+
+            const array = new Uint32Array(len);
+            window.crypto.getRandomValues(array);
+            let password = '';
+            for (let i = 0; i < len; i++) {
+                password += chars[array[i] % chars.length];
+            }
+            document.getElementById('passOutput').value = password;
+            document.getElementById('passResult').style.display = 'block';
+        });
+
+        document.getElementById('copyPassBtn').addEventListener('click', () => {
+            const out = document.getElementById('passOutput');
+            out.select();
+            navigator.clipboard.writeText(out.value);
+            alert('تم نسخ كلمة المرور بنجاح!');
+        });
+
+        const textInput = document.getElementById('textInput');
+        textInput.addEventListener('input', () => {
+            const txt = textInput.value;
+            const trimmed = txt.trim();
+            const words = trimmed ? trimmed.split(/\s+/).length : 0;
+            document.getElementById('wCount').textContent = words;
+            document.getElementById('cCount').textContent = txt.length;
+            document.getElementById('cNoSpace').textContent = txt.replace(/\s+/g, '').length;
+            document.getElementById('rTime').textContent = words === 0 ? 0 : Math.ceil(words / 200);
+        });
+
+        document.getElementById('clearTextBtn').addEventListener('click', () => {
+            textInput.value = '';
+            textInput.dispatchEvent(new Event('input'));
+        });
+    </script>
+</body>
+</html>

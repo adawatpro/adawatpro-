@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة العمر الدقيقة وحاسبة الوزن المثالي والسعرات | أدوات برو</title>
+    <meta name="description" content="احسب عمرك الدقيق بالسنوات والأشهر والأيام، وتعرف على مؤشر كتلة الجسم BMI والاحتياج اليومي من السعرات الحرارية مجاناً.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="container">
+        <div class="ad-slot">مساحة إعلانية علوية</div>
+
+        <section class="tool-box">
+            <h1>1. حاسبة العمر الدقيقة</h1>
+            <p class="subtitle">أدخل تاريخ ميلادك لحساب عمرك باليوم والشهر والسنة بدقة.</p>
+            <div class="field-group">
+                <label>تاريخ الميلاد:</label>
+                <input type="date" id="birthDate" class="text-field">
+            </div>
+            <button id="calcAgeBtn" class="btn primary-btn">احسب العمر الآن</button>
+            <div id="ageResult" class="result-box" style="display: none;"></div>
+        </section>
+
+        <section class="tool-box">
+            <h2>2. حاسبة الوزن المثالي (BMI) والسعرات الحرارية</h2>
+            <p class="subtitle">أدخل وزنك وطولك لمعرفة حالة جسمك والاحتياج اليومي التقريبي من السعرات.</p>
+            <div class="row-2">
+                <div class="field-group">
+                    <label>الوزن (كغ):</label>
+                    <input type="number" id="weightInput" class="text-field" placeholder="مثال: 75">
+                </div>
+                <div class="field-group">
+                    <label>الطول (سم):</label>
+                    <input type="number" id="heightInput" class="text-field" placeholder="مثال: 175">
+                </div>
+            </div>
+            <button id="calcBmiBtn" class="btn primary-btn">احسب النتيجة</button>
+            <div id="bmiResult" class="result-box" style="display: none;"></div>
+        </section>
+
+        <div class="ad-slot">مساحة إعلانية سفلية</div>
+
+        <article class="seo-article">
+            <h2>كيف يتم حساب مؤشر كتلة الجسم (BMI)؟</h2>
+            <p>يُحسب مؤشر كتلة الجسم بقسمة الوزن بالكيلوغرام على مربع الطول بالمتر. يتراوح المعدل الطبيعي والصحي للبالغين عادةً بين 18.5 و 24.9.</p>
+        </article>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="app.js"></script>
+    <script>
+        document.getElementById('calcAgeBtn').addEventListener('click', () => {
+            const birthVal = document.getElementById('birthDate').value;
+            if (!birthVal) return alert('يرجى اختيار تاريخ الميلاد');
+            const birth = new Date(birthVal), today = new Date();
+            if (birth > today) return alert('تاريخ الميلاد لا يمكن أن يكون في المستقبل');
+            let years = today.getFullYear() - birth.getFullYear();
+            let months = today.getMonth() - birth.getMonth();
+            let days = today.getDate() - birth.getDate();
+            if (days < 0) { months--; days += new Date(today.getFullYear(), today.getMonth(), 0).getDate(); }
+            if (months < 0) { years--; months += 12; }
+            const res = document.getElementById('ageResult');
+            res.style.display = 'block';
+            res.innerHTML = `عمرك الدقيق هو: <strong>${years} سنة، و ${months} شهر، و ${days} يوم</strong>.`;
+        });
+
+        document.getElementById('calcBmiBtn').addEventListener('click', () => {
+            const w = parseFloat(document.getElementById('weightInput').value);
+            const h = parseFloat(document.getElementById('heightInput').value) / 100;
+            if (!w || !h || w <= 0 || h <= 0) return alert('يرجى إدخال الوزن والطول بشكل صحيح');
+            const bmi = (w / (h * h)).toFixed(1);
+            const calories = Math.round(w * 28);
+            let status = bmi < 18.5 ? 'نحافة' : bmi < 25 ? 'وزن مثالي وصحي' : bmi < 30 ? 'زيادة في الوزن' : 'سمنة';
+            const res = document.getElementById('bmiResult');
+            res.style.display = 'block';
+            res.innerHTML = `مؤشر كتلة الجسم (BMI): <strong>${bmi} (${status})</strong><br>الاحتياج اليومي التقريبي: <strong>${calories} سعرة حرارية</strong>.`;
+        });
+    </script>
+</body>
+</html>
