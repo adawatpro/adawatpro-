@@ -109,3 +109,21 @@ function numberToArabicWords(num) {
 
     return parts.join(" و");
 }
+window.addEventListener('load', () => {
+    const adSlots = document.querySelectorAll('.ad-slot');
+    adSlots.forEach((slot) => {
+        slot.innerHTML = '';
+        slot.style.border = 'none';
+        slot.style.background = 'transparent';
+        slot.style.padding = '5px 0';
+       
+        const adCode = `
+     <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d8bc802bc24f02c8ebb396e0a17afdc0"></script>
+<div id="container-d8bc802bc24f02c8ebb396e0a17afdc0"></div>
+        `;
+       
+        const range = document.createRange();
+        const fragment = range.createContextualFragment(adCode);
+        slot.appendChild(fragment);
+   });
+   });
