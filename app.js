@@ -118,8 +118,16 @@ window.addEventListener('load', () => {
         slot.style.padding = '5px 0';
        
         const adCode = `
-     <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d8bc802bc24f02c8ebb396e0a17afdc0"></script>
-<div id="container-d8bc802bc24f02c8ebb396e0a17afdc0"></div>
+     <script>
+  atOptions = {
+    'key' : '88fa22e50000073ad6e5fc438c76f01c',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/88fa22e50000073ad6e5fc438c76f01c"></script>
         `;
        
         const range = document.createRange();
