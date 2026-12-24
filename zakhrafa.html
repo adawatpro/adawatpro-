@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زخرفة النصوص والأسماء العربية والإنجليزية | أدوات برو</title>
+    <meta name="description" content="زخرف اسمك أو نصوصك بعشرات الأشكال الاحترافية الجاهزة للنسخ والمشاركة على واتساب وتليغرام وانستغرام مجاناً.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="site-header"></div>
+
+    <main class="container">
+        <section class="hero">
+            <h1>✨ زخرفة النصوص والأسماء الاحترافية</h1>
+            <p>اكتب اسمك أو جملتك بالأسفل واحصل فوراً على زخارف جاهزة للنسخ والمشاركة بضغطة واحدة.</p>
+        </section>
+
+        <div class="ad-slot">مساحة إعلانية رئيسية (728x90)</div>
+
+        <section class="seo-article" style="margin-top:20px;">
+            <label for="zInput" style="display:block;font-weight:bold;margin-bottom:8px;">اكتب النص أو الاسم هنا:</label>
+            <input type="text" id="zInput" placeholder="مثلاً: أدوات برو أو Ahmed..." oninput="generateZakhrafa()"
+                style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;font-size:16px;margin-bottom:16px;">
+            <div id="zResults" style="display:grid;gap:10px;"></div>
+        </section>
+
+        <article class="seo-article">
+            <h2>عن أداة زخرفة النصوص من أدوات برو</h2>
+            <p>تتيح لك هذه الأداة تحويل الأسماء العادية إلى نصوص مزخرفة مقبولة في جميع منصات التواصل الاجتماعي والألعاب دون الحاجة لتحميل أي تطبيق.</p>
+        </article>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="app.js"></script>
+    <script>
+        const BOT_URL = "https://t.me";
+        const templates = [
+            t => `꧁༒☬ ${t} ☬༒꧂`,
+            t => `★彡[ ${t} ]彡★`,
+            t => `『★』${t}『★』`,
+            t => `父 ${t} 父`,
+            t => `◥ ツ ${t} ツ ◤`,
+            t => `༺ ${t} ༻`,
+            t => `♛ ${t} ♛`,
+            t => `⚡ ${t.split("").join("ـ")} ⚡`,
+            t => `🌸✨ ${t} ✨🌸`,
+            t => `【 ${t} 】`
+        ];
+
+        function generateZakhrafa() {
+            const val = document.getElementById("zInput").value.trim() || "أدوات برو";
+            const container = document.getElementById("zResults");
+            container.innerHTML = "";
+            templates.forEach(fn => {
+                const styled = fn(val);
+                const row = document.createElement("div");
+                row.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;";
+                row.innerHTML = `<span style="font-size:17px;font-weight:bold;">${styled}</span>
+                    <button type="button" style="padding:6px 12px;background:#0d9488;color:#fff;border:none;border-radius:6px;cursor:pointer;">نسخ ومشاركة</button>`;
+                row.querySelector("button").onclick = async function () {
+                    const shareText = `${styled}\n\n✨ زُخرف عبر أدوات برو: ${BOT_URL}`;
+                    await navigator.clipboard.writeText(shareText);
+                    this.innerText = "تم النسخ ✅";
+                    setTimeout(() => (this.innerText = "نسخ ومشاركة"), 2000);
+                };
+                container.appendChild(row);
+            });
+        }
+        generateZakhrafa();
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحويل الصور إلى PDF ودمجها مجاناً | أدوات برو</title>
+    <meta name="description" content="حوّل صورك (JPG, PNG) إلى ملف PDF واحد عالي الجودة مجاناً وبدون رفع ملفاتك لأي سيرفر مع خصوصية تامة.">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cloudflare.com"></script>
+</head>
+<body>
+    <div id="site-header"></div>
+
+    <main class="container">
+        <section class="hero">
+            <h1>📄 تحويل الصور إلى ملف PDF ودمجها</h1>
+            <p>اختر صورة واحدة أو عدة صور من جهازك ليتم دمجها فوراً في ملف PDF واحد جاهز للتحميل والمشاركة.</p>
+        </section>
+
+        <div class="ad-slot">مساحة إعلانية رئيسية (728x90)</div>
+
+        <section class="seo-article" style="margin-top:20px; text-align:center;">
+            <input type="file" id="pdfImagesInput" accept="image/*" multiple onchange="previewImages()"
+                style="display:block;margin:0 auto 15px;padding:12px;border:2px dashed #0d9488;border-radius:10px;width:100%;max-width:450px;cursor:pointer;">
+            
+            <div id="imagesPreview" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:15px;"></div>
+
+            <button type="button" id="createPdfBtn" onclick="generatePDF()" style="display:none;padding:12px 24px;background:#0d9488;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;">
+                📥 إنشاء وتحميل ملف PDF الآن
+            </button>
+            <p id="pdfStatus" style="margin-top:10px;font-weight:bold;color:#0d9488;"></p>
+        </section>
+
+        <article class="seo-article">
+            <h2>لماذا تستخدم محول الصور إلى PDF من أدوات برو؟</h2>
+            <ul>
+                <li><strong>أمان وخصوصية تامة:</strong> يتم دمج صور المستندات والهويات داخل متصفحك مباشرة دون إرسالها إلى أي خادم خارجي.</li>
+                <li><strong>ترتيب تلقائي وجودة عالية:</strong> يضبط مقاسات الصور تلقائياً لتناسب صفحات A4 بوضوح ممتاز.</li>
+            </ul>
+        </article>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="app.js"></script>
+    <script src="viral-share.js"></script>
+    <script>
+        let selectedFiles = [];
+
+        function previewImages() {
+            const input = document.getElementById("pdfImagesInput");
+            const preview = document.getElementById("imagesPreview");
+            const btn = document.getElementById("createPdfBtn");
+            selectedFiles = Array.from(input.files);
+            preview.innerHTML = "";
+
+            if (selectedFiles.length > 0) {
+                btn.style.display = "inline-block";
+                selectedFiles.forEach((file, idx) => {
+                    const reader = new FileReader();
+                    reader.onload = e => {
+                        const img = document.createElement("img");
+                        img.src = e.target.result;
+                        img.style.cssText = "width:80px;height:100px;object-fit:cover;border-radius:6px;border:1px solid #ccc;";
+                        img.title = `صفحة ${idx + 1}`;
+                        preview.appendChild(img);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            } else {
+                btn.style.display = "none";
+            }
+        }
+
+        async function generatePDF() {
+            if (selectedFiles.length === 0) return;
+            const status = document.getElementById("pdfStatus");
+            status.innerText = "⏳ جاري تجهيز ملف PDF...";
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF("p", "mm", "a4");
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+
+            for (let i = 0; i < selectedFiles.length; i++) {
+                if (i > 0) doc.addPage();
+                const imgData = await readFileAsDataURL(selectedFiles[i]);
+                const imgProps = doc.getImageProperties(imgData);
+                const margin = 10;
+                const maxW = pageWidth - margin * 2;
+                const maxH = pageHeight - margin * 2 - 8;
+                let w = maxW;
+                let h = (imgProps.height * w) / imgProps.width;
+                if (h > maxH) {
+                    h = maxH;
+                    w = (imgProps.width * h) / imgProps.height;
+                }
+                const x = (pageWidth - w) / 2;
+                doc.addImage(imgData, "JPEG", x, margin, w, h);
+
+                doc.setFontSize(8);
+                doc.setTextColor(130);
+                doc.text("Created via Adawat Pro | t.me/AdawatProTools_bot", pageWidth / 2, pageHeight - 5, { align: "center" });
+            }
+
+            doc.save("AdawatPro-Document.pdf");
+            status.innerText = "✅ تم إنشاء وتحميل ملف PDF بنجاح!";
+        }
+
+        function readFileAsDataURL(file) {
+            return new Promise(resolve => {
+                const reader = new FileReader();
+                reader.onload = e => resolve(e.target.result);
+                reader.readAsDataURL(file);
+            });
+        }
+    </script>
+</body>
+</html>
