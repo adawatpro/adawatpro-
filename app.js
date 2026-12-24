@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     <a href="tafqeet.html" class="${currentPage === 'tafqeet.html' ? 'active' : ''}">تفقيط الأرقام</a>
                     <a href="calculators.html" class="${currentPage === 'calculators.html' ? 'active' : ''}">الحاسبات</a>
                     <a href="text-security.html" class="${currentPage === 'text-security.html' ? 'active' : ''}">النصوص والأمان</a>
+                    <a href="pdf.html" class="${currentPage === 'pdf.html' ? 'active' : ''}">صور إلى PDF</a>
+                    <a href="zakhrafa.html" class="${currentPage === 'zakhrafa.html' ? 'active' : ''}">زخرفة النصوص</a>
                 </nav>
                 <button id="themeToggle" class="theme-btn" onclick="toggleTheme()">${isDark ? '☀️ نهاري' : '🌙 ليلي'}</button>
             </div>
@@ -31,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="container">
                 <div class="footer-links">
                     <a href="index.html">الرئيسية</a> |
+                    <a href="https://t.me" target="_blank">بوت تليغرام</a> |
                     <a href="#" onclick="openModal('about'); return false;">من نحن</a> |
                     <a href="#" onclick="openModal('privacy'); return false;">سياسة الخصوصية</a> |
                     <a href="#" onclick="openModal('terms'); return false;">شروط الاستخدام</a> |
@@ -45,6 +48,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div id="modalBody"></div>
             </div>
         </div>`;
+    }
+
+    // تحميل ملف المشاركة الفيروسية والتوقيع الذكي تلقائياً في جميع الصفحات
+    if (!document.querySelector('script[src="viral-share.js"]')) {
+        const viralScript = document.createElement('script');
+        viralScript.src = 'viral-share.js';
+        document.body.appendChild(viralScript);
     }
 });
 
@@ -134,4 +144,4 @@ window.addEventListener('load', () => {
         const fragment = range.createContextualFragment(adCode);
         slot.appendChild(fragment);
    });
-   });
+});
