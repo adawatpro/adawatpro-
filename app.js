@@ -120,28 +120,5 @@ function numberToArabicWords(num) {
     return parts.join(" و");
 }
 window.addEventListener('load', () => {
-    const adSlots = document.querySelectorAll('.ad-slot');
-    adSlots.forEach((slot) => {
-        slot.innerHTML = '';
-        slot.style.border = 'none';
-        slot.style.background = 'transparent';
-        slot.style.padding = '5px 0';
-       
-        const adCode = `
-     <script>
-  atOptions = {
-    'key' : '88fa22e50000073ad6e5fc438c76f01c',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/88fa22e50000073ad6e5fc438c76f01c"></script>
-        `;
-       
-        const range = document.createRange();
-        const fragment = range.createContextualFragment(adCode);
-        slot.appendChild(fragment);
-   });
+    document.querySelectorAll('.ad-slot').forEach(slot => slot.style.display = 'none');
 });
